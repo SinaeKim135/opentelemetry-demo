@@ -1,0 +1,203 @@
+# Skyramp Workspace Configuration
+workspace:
+  repoName: koljahe/opentelemetry-demo
+  repoUrl: git@github.com:koljahe/opentelemetry-demo.git
+metadata:
+  schemaVersion: v1
+  executorVersion: v1.3.34
+  createdAt: "2026-07-16T20:10:39.917Z"
+  updatedAt: "2026-07-16T20:28:12.640Z"
+services:
+  - serviceName: otel-demo-checkout-backend
+    language: python
+    framework: pytest
+    testDirectory: tests/skyramp/checkout
+    api:
+      authType: none
+      authHeader: ""
+      baseUrl: http://frontend-proxy:8080
+    runtimeDetails:
+      serverStartCommand: >-
+        docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml up -d --build
+        checkout
+      serverStopCommand: docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml stop checkout
+      runtime: docker
+      dockerNetwork: opentelemetry-demo
+  - serviceName: otel-demo-cart-backend
+    language: python
+    framework: pytest
+    testDirectory: tests/skyramp/cart
+    api:
+      authType: none
+      authHeader: ""
+      baseUrl: cart:7070
+    runtimeDetails:
+      serverStartCommand: docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml up -d --build cart
+      serverStopCommand: docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml stop cart
+      runtime: docker
+      dockerNetwork: opentelemetry-demo
+  - serviceName: otel-demo-currency-backend
+    language: python
+    framework: pytest
+    testDirectory: tests/skyramp/currency
+    api:
+      authType: none
+      authHeader: ""
+      baseUrl: currency:7001
+    runtimeDetails:
+      serverStartCommand: >-
+        docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml up -d --build
+        currency
+      serverStopCommand: docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml stop currency
+      runtime: docker
+      dockerNetwork: opentelemetry-demo
+  - serviceName: otel-demo-payment-backend
+    language: python
+    framework: pytest
+    testDirectory: tests/skyramp/payment
+    api:
+      authType: none
+      authHeader: ""
+      baseUrl: payment:50051
+    runtimeDetails:
+      serverStartCommand: >-
+        docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml up -d --build
+        payment
+      serverStopCommand: docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml stop payment
+      runtime: docker
+      dockerNetwork: opentelemetry-demo
+  - serviceName: otel-demo-product-catalog-backend
+    language: python
+    framework: pytest
+    testDirectory: tests/skyramp/product-catalog
+    api:
+      authType: none
+      authHeader: ""
+      baseUrl: product-catalog:3550
+    runtimeDetails:
+      serverStartCommand: >-
+        docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml up -d --build
+        product-catalog
+      serverStopCommand: >-
+        docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml stop
+        product-catalog
+      runtime: docker
+      dockerNetwork: opentelemetry-demo
+  - serviceName: otel-demo-recommendation-backend
+    language: python
+    framework: pytest
+    testDirectory: tests/skyramp/recommendation
+    api:
+      authType: none
+      authHeader: ""
+      baseUrl: recommendation:9001
+    runtimeDetails:
+      serverStartCommand: >-
+        docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml up -d --build
+        recommendation
+      serverStopCommand: docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml stop recommendation
+      runtime: docker
+      dockerNetwork: opentelemetry-demo
+  - serviceName: otel-demo-ad-backend
+    language: python
+    framework: pytest
+    testDirectory: tests/skyramp/ad
+    api:
+      authType: none
+      authHeader: ""
+      baseUrl: ad:9555
+    runtimeDetails:
+      serverStartCommand: docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml up -d --build ad
+      serverStopCommand: docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml stop ad
+      runtime: docker
+      dockerNetwork: opentelemetry-demo
+  - serviceName: otel-demo-shipping-backend
+    language: python
+    framework: pytest
+    testDirectory: tests/skyramp/shipping
+    api:
+      authType: none
+      authHeader: ""
+      baseUrl: http://shipping:50050
+    runtimeDetails:
+      serverStartCommand: >-
+        docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml up -d --build
+        shipping
+      serverStopCommand: docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml stop shipping
+      runtime: docker
+      dockerNetwork: opentelemetry-demo
+  - serviceName: otel-demo-quote-backend
+    language: python
+    framework: pytest
+    testDirectory: tests/skyramp/quote
+    api:
+      authType: none
+      authHeader: ""
+      baseUrl: http://quote:8090
+    runtimeDetails:
+      serverStartCommand: docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml up -d --build quote
+      serverStopCommand: docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml stop quote
+      runtime: docker
+      dockerNetwork: opentelemetry-demo
+  - serviceName: otel-demo-email-backend
+    language: python
+    framework: pytest
+    testDirectory: tests/skyramp/email
+    api:
+      authType: none
+      authHeader: ""
+      baseUrl: http://email:6060
+    runtimeDetails:
+      serverStartCommand: docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml up -d --build email
+      serverStopCommand: docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml stop email
+      runtime: docker
+      dockerNetwork: opentelemetry-demo
+  - serviceName: otel-demo-accounting-backend
+    language: python
+    framework: pytest
+    testDirectory: tests/skyramp/accounting
+    api:
+      authType: none
+      authHeader: ""
+      baseUrl: kafka:9092
+    runtimeDetails:
+      serverStartCommand: >-
+        docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml up -d --build
+        accounting
+      serverStopCommand: docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml stop accounting
+      runtime: docker
+      dockerNetwork: opentelemetry-demo
+  - serviceName: otel-demo-fraud-detection-backend
+    language: python
+    framework: pytest
+    testDirectory: tests/skyramp/fraud-detection
+    api:
+      authType: none
+      authHeader: ""
+      baseUrl: kafka:9092
+    runtimeDetails:
+      serverStartCommand: >-
+        docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml up -d --build
+        fraud-detection
+      serverStopCommand: >-
+        docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml stop
+        fraud-detection
+      runtime: docker
+      dockerNetwork: opentelemetry-demo
+  - serviceName: otel-demo-frontend
+    language: typescript
+    framework: playwright
+    testDirectory: tests/skyramp/frontend
+    api:
+      authType: none
+      authHeader: ""
+      baseUrl: http://localhost:8080
+    runtimeDetails:
+      serverStartCommand: >-
+        docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml up -d --build
+        frontend frontend-proxy
+      serverStopCommand: >-
+        docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.full.yaml stop frontend
+        frontend-proxy
+      runtime: docker
+      dockerNetwork: opentelemetry-demo

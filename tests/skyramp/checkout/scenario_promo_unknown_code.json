@@ -1,0 +1,29 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "localhost",
+    "RequestBody": "{\"userId\":\"promo-ldw-unknown\",\"userCurrency\":\"USD\",\"email\":\"promo-ldw-unknown@example.com\",\"address\":{\"streetAddress\":\"1600 Amphitheatre Pkwy\",\"city\":\"Mountain View\",\"state\":\"CA\",\"country\":\"USA\",\"zipCode\":\"94043\"},\"creditCard\":{\"creditCardNumber\":\"4432-8015-6152-0454\",\"creditCardCvv\":672,\"creditCardExpirationYear\":2030,\"creditCardExpirationMonth\":1},\"promoCode\":\"BOGUS42\"}",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/checkout",
+    "QueryParams": {
+      "currencyCode": [
+        "USD"
+      ]
+    },
+    "StatusCode": 500,
+    "Port": 8080,
+    "Timestamp": "2026-07-16T20:16:50.530Z",
+    "Scheme": "http"
+  }
+]
