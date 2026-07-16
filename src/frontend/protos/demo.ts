@@ -188,7 +188,7 @@ export interface PlaceOrderRequest {
   address: Address | undefined;
   email: string;
   creditCard: CreditCardInfo | undefined;
-  promoCode: string;
+  promoCode?: string | undefined;
 }
 
 export interface PlaceOrderResponse {
@@ -2483,7 +2483,7 @@ export const SendOrderConfirmationRequest: MessageFns<SendOrderConfirmationReque
 };
 
 function createBasePlaceOrderRequest(): PlaceOrderRequest {
-  return { userId: "", userCurrency: "", address: undefined, email: "", creditCard: undefined, promoCode: "" };
+  return { userId: "", userCurrency: "", address: undefined, email: "", creditCard: undefined, promoCode: undefined };
 }
 
 export const PlaceOrderRequest: MessageFns<PlaceOrderRequest> = {
@@ -2503,7 +2503,7 @@ export const PlaceOrderRequest: MessageFns<PlaceOrderRequest> = {
     if (message.creditCard !== undefined) {
       CreditCardInfo.encode(message.creditCard, writer.uint32(50).fork()).join();
     }
-    if (message.promoCode !== "") {
+    if (message.promoCode !== undefined) {
       writer.uint32(58).string(message.promoCode);
     }
     return writer;
@@ -2596,7 +2596,7 @@ export const PlaceOrderRequest: MessageFns<PlaceOrderRequest> = {
         ? globalThis.String(object.promoCode)
         : isSet(object.promo_code)
         ? globalThis.String(object.promo_code)
-        : "",
+        : undefined,
     };
   },
 
@@ -2617,7 +2617,7 @@ export const PlaceOrderRequest: MessageFns<PlaceOrderRequest> = {
     if (message.creditCard !== undefined) {
       obj.creditCard = CreditCardInfo.toJSON(message.creditCard);
     }
-    if (message.promoCode !== "") {
+    if (message.promoCode !== undefined) {
       obj.promoCode = message.promoCode;
     }
     return obj;
@@ -2637,7 +2637,7 @@ export const PlaceOrderRequest: MessageFns<PlaceOrderRequest> = {
     message.creditCard = (object.creditCard !== undefined && object.creditCard !== null)
       ? CreditCardInfo.fromPartial(object.creditCard)
       : undefined;
-    message.promoCode = object.promoCode ?? "";
+    message.promoCode = object.promoCode ?? undefined;
     return message;
   },
 };

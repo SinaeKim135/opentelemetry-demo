@@ -340,14 +340,15 @@ func (cs *checkout) PlaceOrder(ctx context.Context, req *pb.PlaceOrderRequest) (
 	}()
 
 	var discountPercent uint32
-	if req.PromoCode != "" {
-		promo, ok := promoCodes[req.PromoCode]
+	promoCode := req.GetPromoCode()
+	if promoCode != "" {
+		promo, ok := promoCodes[promoCode]
 		if !ok {
-			err = status.Errorf(codes.InvalidArgument, "unknown promo code %q", req.PromoCode)
+			err = status.Errorf(codes.InvalidArgument, "unknown promo code %q", promoCode)
 			return nil, err
 		}
 		if !promo.active {
-			err = status.Errorf(codes.FailedPrecondition, "promo code %q is expired", req.PromoCode)
+			err = status.Errorf(codes.FailedPrecondition, "promo code %q is expired", promoCode)
 			return nil, err
 		}
 		discountPercent = promo.discountPercent
@@ -411,7 +412,7 @@ func (cs *checkout) PlaceOrder(ctx context.Context, req *pb.PlaceOrderRequest) (
 		Items:              prep.orderItems,
 	}
 	if discountAmount != nil {
-		orderResult.PromoCode = req.PromoCode
+		orderResult.PromoCode = promoCode
 		orderResult.DiscountAmount = discountAmount
 	}
 

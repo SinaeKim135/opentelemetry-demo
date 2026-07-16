@@ -1604,74 +1604,75 @@ const char descriptor_table_protodef_demo_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIA
     "count_amount\030\007 \001(\0132\017.oteldemo.Money\"S\n\034S"
     "endOrderConfirmationRequest\022\r\n\005email\030\001 \001"
     "(\t\022$\n\005order\030\002 \001(\0132\025.oteldemo.OrderResult"
-    "\"\261\001\n\021PlaceOrderRequest\022\017\n\007user_id\030\001 \001(\t\022"
+    "\"\305\001\n\021PlaceOrderRequest\022\017\n\007user_id\030\001 \001(\t\022"
     "\025\n\ruser_currency\030\002 \001(\t\022\"\n\007address\030\003 \001(\0132"
     "\021.oteldemo.Address\022\r\n\005email\030\005 \001(\t\022-\n\013cre"
     "dit_card\030\006 \001(\0132\030.oteldemo.CreditCardInfo"
-    "\022\022\n\npromo_code\030\007 \001(\t\":\n\022PlaceOrderRespon"
-    "se\022$\n\005order\030\001 \001(\0132\025.oteldemo.OrderResult"
-    "\"!\n\tAdRequest\022\024\n\014context_keys\030\001 \003(\t\"\'\n\nA"
-    "dResponse\022\031\n\003ads\030\001 \003(\0132\014.oteldemo.Ad\"(\n\002"
-    "Ad\022\024\n\014redirect_url\030\001 \001(\t\022\014\n\004text\030\002 \001(\t\":"
-    "\n\004Flag\022\014\n\004name\030\001 \001(\t\022\023\n\013description\030\002 \001("
-    "\t\022\017\n\007enabled\030\003 \001(\010\"\036\n\016GetFlagRequest\022\014\n\004"
-    "name\030\001 \001(\t\"/\n\017GetFlagResponse\022\034\n\004flag\030\001 "
-    "\001(\0132\016.oteldemo.Flag\"G\n\021CreateFlagRequest"
-    "\022\014\n\004name\030\001 \001(\t\022\023\n\013description\030\002 \001(\t\022\017\n\007e"
-    "nabled\030\003 \001(\010\"2\n\022CreateFlagResponse\022\034\n\004fl"
-    "ag\030\001 \001(\0132\016.oteldemo.Flag\"2\n\021UpdateFlagRe"
-    "quest\022\014\n\004name\030\001 \001(\t\022\017\n\007enabled\030\002 \001(\010\"\024\n\022"
-    "UpdateFlagResponse\"\022\n\020ListFlagsRequest\"1"
-    "\n\021ListFlagsResponse\022\034\n\004flag\030\001 \003(\0132\016.otel"
-    "demo.Flag\"!\n\021DeleteFlagRequest\022\014\n\004name\030\001"
-    " \001(\t\"\024\n\022DeleteFlagResponse2\270\001\n\013CartServi"
-    "ce\0226\n\007AddItem\022\030.oteldemo.AddItemRequest\032"
-    "\017.oteldemo.Empty\"\000\0225\n\007GetCart\022\030.oteldemo"
-    ".GetCartRequest\032\016.oteldemo.Cart\"\000\022:\n\tEmp"
-    "tyCart\022\032.oteldemo.EmptyCartRequest\032\017.ote"
-    "ldemo.Empty\"\0002}\n\025RecommendationService\022d"
-    "\n\023ListRecommendations\022$.oteldemo.ListRec"
-    "ommendationsRequest\032%.oteldemo.ListRecom"
-    "mendationsResponse\"\0002\361\001\n\025ProductCatalogS"
-    "ervice\022A\n\014ListProducts\022\017.oteldemo.Empty\032"
-    "\036.oteldemo.ListProductsResponse\"\000\022>\n\nGet"
-    "Product\022\033.oteldemo.GetProductRequest\032\021.o"
-    "teldemo.Product\"\000\022U\n\016SearchProducts\022\037.ot"
-    "eldemo.SearchProductsRequest\032 .oteldemo."
-    "SearchProductsResponse\"\0002\236\001\n\017ShippingSer"
-    "vice\022C\n\010GetQuote\022\031.oteldemo.GetQuoteRequ"
-    "est\032\032.oteldemo.GetQuoteResponse\"\000\022F\n\tShi"
-    "pOrder\022\032.oteldemo.ShipOrderRequest\032\033.ote"
-    "ldemo.ShipOrderResponse\"\0002\253\001\n\017CurrencySe"
-    "rvice\022U\n\026GetSupportedCurrencies\022\017.otelde"
-    "mo.Empty\032(.oteldemo.GetSupportedCurrenci"
-    "esResponse\"\000\022A\n\007Convert\022#.oteldemo.Curre"
-    "ncyConversionRequest\032\017.oteldemo.Money\"\0002"
-    "O\n\016PaymentService\022=\n\006Charge\022\027.oteldemo.C"
-    "hargeRequest\032\030.oteldemo.ChargeResponse\"\000"
-    "2b\n\014EmailService\022R\n\025SendOrderConfirmatio"
-    "n\022&.oteldemo.SendOrderConfirmationReques"
-    "t\032\017.oteldemo.Empty\"\0002\\\n\017CheckoutService\022"
-    "I\n\nPlaceOrder\022\033.oteldemo.PlaceOrderReque"
-    "st\032\034.oteldemo.PlaceOrderResponse\"\0002B\n\tAd"
-    "Service\0225\n\006GetAds\022\023.oteldemo.AdRequest\032\024"
-    ".oteldemo.AdResponse\"\0002\377\002\n\022FeatureFlagSe"
-    "rvice\022@\n\007GetFlag\022\030.oteldemo.GetFlagReque"
-    "st\032\031.oteldemo.GetFlagResponse\"\000\022I\n\nCreat"
-    "eFlag\022\033.oteldemo.CreateFlagRequest\032\034.ote"
-    "ldemo.CreateFlagResponse\"\000\022I\n\nUpdateFlag"
-    "\022\033.oteldemo.UpdateFlagRequest\032\034.oteldemo"
-    ".UpdateFlagResponse\"\000\022F\n\tListFlags\022\032.ote"
-    "ldemo.ListFlagsRequest\032\033.oteldemo.ListFl"
-    "agsResponse\"\000\022I\n\nDeleteFlag\022\033.oteldemo.D"
-    "eleteFlagRequest\032\034.oteldemo.DeleteFlagRe"
-    "sponse\"\000B\023Z\021genproto/oteldemob\006proto3"
+    "\022\027\n\npromo_code\030\007 \001(\tH\000\210\001\001B\r\n\013_promo_code"
+    "\":\n\022PlaceOrderResponse\022$\n\005order\030\001 \001(\0132\025."
+    "oteldemo.OrderResult\"!\n\tAdRequest\022\024\n\014con"
+    "text_keys\030\001 \003(\t\"\'\n\nAdResponse\022\031\n\003ads\030\001 \003"
+    "(\0132\014.oteldemo.Ad\"(\n\002Ad\022\024\n\014redirect_url\030\001"
+    " \001(\t\022\014\n\004text\030\002 \001(\t\":\n\004Flag\022\014\n\004name\030\001 \001(\t"
+    "\022\023\n\013description\030\002 \001(\t\022\017\n\007enabled\030\003 \001(\010\"\036"
+    "\n\016GetFlagRequest\022\014\n\004name\030\001 \001(\t\"/\n\017GetFla"
+    "gResponse\022\034\n\004flag\030\001 \001(\0132\016.oteldemo.Flag\""
+    "G\n\021CreateFlagRequest\022\014\n\004name\030\001 \001(\t\022\023\n\013de"
+    "scription\030\002 \001(\t\022\017\n\007enabled\030\003 \001(\010\"2\n\022Crea"
+    "teFlagResponse\022\034\n\004flag\030\001 \001(\0132\016.oteldemo."
+    "Flag\"2\n\021UpdateFlagRequest\022\014\n\004name\030\001 \001(\t\022"
+    "\017\n\007enabled\030\002 \001(\010\"\024\n\022UpdateFlagResponse\"\022"
+    "\n\020ListFlagsRequest\"1\n\021ListFlagsResponse\022"
+    "\034\n\004flag\030\001 \003(\0132\016.oteldemo.Flag\"!\n\021DeleteF"
+    "lagRequest\022\014\n\004name\030\001 \001(\t\"\024\n\022DeleteFlagRe"
+    "sponse2\270\001\n\013CartService\0226\n\007AddItem\022\030.otel"
+    "demo.AddItemRequest\032\017.oteldemo.Empty\"\000\0225"
+    "\n\007GetCart\022\030.oteldemo.GetCartRequest\032\016.ot"
+    "eldemo.Cart\"\000\022:\n\tEmptyCart\022\032.oteldemo.Em"
+    "ptyCartRequest\032\017.oteldemo.Empty\"\0002}\n\025Rec"
+    "ommendationService\022d\n\023ListRecommendation"
+    "s\022$.oteldemo.ListRecommendationsRequest\032"
+    "%.oteldemo.ListRecommendationsResponse\"\000"
+    "2\361\001\n\025ProductCatalogService\022A\n\014ListProduc"
+    "ts\022\017.oteldemo.Empty\032\036.oteldemo.ListProdu"
+    "ctsResponse\"\000\022>\n\nGetProduct\022\033.oteldemo.G"
+    "etProductRequest\032\021.oteldemo.Product\"\000\022U\n"
+    "\016SearchProducts\022\037.oteldemo.SearchProduct"
+    "sRequest\032 .oteldemo.SearchProductsRespon"
+    "se\"\0002\236\001\n\017ShippingService\022C\n\010GetQuote\022\031.o"
+    "teldemo.GetQuoteRequest\032\032.oteldemo.GetQu"
+    "oteResponse\"\000\022F\n\tShipOrder\022\032.oteldemo.Sh"
+    "ipOrderRequest\032\033.oteldemo.ShipOrderRespo"
+    "nse\"\0002\253\001\n\017CurrencyService\022U\n\026GetSupporte"
+    "dCurrencies\022\017.oteldemo.Empty\032(.oteldemo."
+    "GetSupportedCurrenciesResponse\"\000\022A\n\007Conv"
+    "ert\022#.oteldemo.CurrencyConversionRequest"
+    "\032\017.oteldemo.Money\"\0002O\n\016PaymentService\022=\n"
+    "\006Charge\022\027.oteldemo.ChargeRequest\032\030.oteld"
+    "emo.ChargeResponse\"\0002b\n\014EmailService\022R\n\025"
+    "SendOrderConfirmation\022&.oteldemo.SendOrd"
+    "erConfirmationRequest\032\017.oteldemo.Empty\"\000"
+    "2\\\n\017CheckoutService\022I\n\nPlaceOrder\022\033.otel"
+    "demo.PlaceOrderRequest\032\034.oteldemo.PlaceO"
+    "rderResponse\"\0002B\n\tAdService\0225\n\006GetAds\022\023."
+    "oteldemo.AdRequest\032\024.oteldemo.AdResponse"
+    "\"\0002\377\002\n\022FeatureFlagService\022@\n\007GetFlag\022\030.o"
+    "teldemo.GetFlagRequest\032\031.oteldemo.GetFla"
+    "gResponse\"\000\022I\n\nCreateFlag\022\033.oteldemo.Cre"
+    "ateFlagRequest\032\034.oteldemo.CreateFlagResp"
+    "onse\"\000\022I\n\nUpdateFlag\022\033.oteldemo.UpdateFl"
+    "agRequest\032\034.oteldemo.UpdateFlagResponse\""
+    "\000\022F\n\tListFlags\022\032.oteldemo.ListFlagsReque"
+    "st\032\033.oteldemo.ListFlagsResponse\"\000\022I\n\nDel"
+    "eteFlag\022\033.oteldemo.DeleteFlagRequest\032\034.o"
+    "teldemo.DeleteFlagResponse\"\000B\023Z\021genproto"
+    "/oteldemob\006proto3"
 };
 static ::absl::once_flag descriptor_table_demo_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_demo_2eproto = {
     false,
     false,
-    4477,
+    4497,
     descriptor_table_protodef_demo_2eproto,
     "demo.proto",
     &descriptor_table_demo_2eproto_once,
@@ -9992,7 +9993,7 @@ PlaceOrderRequest::_table_ = {
     // .oteldemo.CreditCardInfo credit_card = 6;
     {::_pbi::TcParser::FastMtS1,
      {50, 5, 1, PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.credit_card_)}},
-    // string promo_code = 7;
+    // optional string promo_code = 7;
     {::_pbi::TcParser::FastUS1,
      {58, 3, 0, PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.promo_code_)}},
   }}, {{
@@ -10013,7 +10014,7 @@ PlaceOrderRequest::_table_ = {
     // .oteldemo.CreditCardInfo credit_card = 6;
     {PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.credit_card_), _Internal::kHasBitsOffset + 5, 1,
     (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
-    // string promo_code = 7;
+    // optional string promo_code = 7;
     {PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.promo_code_), _Internal::kHasBitsOffset + 3, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
@@ -10124,14 +10125,12 @@ PROTOBUF_NOINLINE void PlaceOrderRequest::Clear() {
         stream);
   }
 
-  // string promo_code = 7;
+  // optional string promo_code = 7;
   if ((cached_has_bits & 0x00000008u) != 0) {
-    if (!this_._internal_promo_code().empty()) {
-      const ::std::string& _s = this_._internal_promo_code();
-      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "oteldemo.PlaceOrderRequest.promo_code");
-      target = stream->WriteStringMaybeAliased(7, _s, target);
-    }
+    const ::std::string& _s = this_._internal_promo_code();
+    ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+        _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "oteldemo.PlaceOrderRequest.promo_code");
+    target = stream->WriteStringMaybeAliased(7, _s, target);
   }
 
   if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
@@ -10181,12 +10180,10 @@ PROTOBUF_NOINLINE void PlaceOrderRequest::Clear() {
                                         this_._internal_email());
       }
     }
-    // string promo_code = 7;
+    // optional string promo_code = 7;
     if ((cached_has_bits & 0x00000008u) != 0) {
-      if (!this_._internal_promo_code().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
-                                        this_._internal_promo_code());
-      }
+      total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                      this_._internal_promo_code());
     }
     // .oteldemo.Address address = 3;
     if ((cached_has_bits & 0x00000010u) != 0) {
@@ -10242,13 +10239,7 @@ void PlaceOrderRequest::MergeImpl(::google::protobuf::MessageLite& to_msg, const
       }
     }
     if ((cached_has_bits & 0x00000008u) != 0) {
-      if (!from._internal_promo_code().empty()) {
-        _this->_internal_set_promo_code(from._internal_promo_code());
-      } else {
-        if (_this->_impl_.promo_code_.IsDefault()) {
-          _this->_internal_set_promo_code("");
-        }
-      }
+      _this->_internal_set_promo_code(from._internal_promo_code());
     }
     if ((cached_has_bits & 0x00000010u) != 0) {
       ABSL_DCHECK(from._impl_.address_ != nullptr);

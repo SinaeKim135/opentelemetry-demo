@@ -5710,7 +5710,8 @@ class PlaceOrderRequest final : public ::google::protobuf::Message
   ::std::string* PROTOBUF_NONNULL _internal_mutable_email();
 
   public:
-  // string promo_code = 7;
+  // optional string promo_code = 7;
+  bool has_promo_code() const;
   void clear_promo_code() ;
   const ::std::string& promo_code() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -13439,7 +13440,11 @@ inline void PlaceOrderRequest::set_allocated_credit_card(::oteldemo::CreditCardI
   // @@protoc_insertion_point(field_set_allocated:oteldemo.PlaceOrderRequest.credit_card)
 }
 
-// string promo_code = 7;
+// optional string promo_code = 7;
+inline bool PlaceOrderRequest::has_promo_code() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000008u) != 0;
+  return value;
+}
 inline void PlaceOrderRequest::clear_promo_code() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.promo_code_.ClearToEmpty();
