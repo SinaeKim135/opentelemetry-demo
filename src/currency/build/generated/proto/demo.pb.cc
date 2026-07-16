@@ -739,6 +739,9 @@ inline constexpr PlaceOrderRequest::Impl_::Impl_(
         email_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
+        promo_code_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
         address_{nullptr},
         credit_card_{nullptr} {}
 
@@ -1084,8 +1087,12 @@ inline constexpr OrderResult::Impl_::Impl_(
         shipping_tracking_id_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
+        promo_code_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
         shipping_cost_{nullptr},
-        shipping_address_{nullptr} {}
+        shipping_address_{nullptr},
+        discount_amount_{nullptr} {}
 
 template <typename>
 PROTOBUF_CONSTEXPR OrderResult::OrderResult(::_pbi::ConstantInitialized)
@@ -1349,17 +1356,21 @@ const ::uint32_t
         1,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::oteldemo::OrderResult, _impl_._has_bits_),
-        8, // hasbit index offset
+        10, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::oteldemo::OrderResult, _impl_.order_id_),
         PROTOBUF_FIELD_OFFSET(::oteldemo::OrderResult, _impl_.shipping_tracking_id_),
         PROTOBUF_FIELD_OFFSET(::oteldemo::OrderResult, _impl_.shipping_cost_),
         PROTOBUF_FIELD_OFFSET(::oteldemo::OrderResult, _impl_.shipping_address_),
         PROTOBUF_FIELD_OFFSET(::oteldemo::OrderResult, _impl_.items_),
+        PROTOBUF_FIELD_OFFSET(::oteldemo::OrderResult, _impl_.promo_code_),
+        PROTOBUF_FIELD_OFFSET(::oteldemo::OrderResult, _impl_.discount_amount_),
         0,
         1,
-        2,
         3,
+        4,
         ~0u,
+        2,
+        5,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::oteldemo::SendOrderConfirmationRequest, _impl_._has_bits_),
         5, // hasbit index offset
@@ -1369,17 +1380,19 @@ const ::uint32_t
         1,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::oteldemo::PlaceOrderRequest, _impl_._has_bits_),
-        8, // hasbit index offset
+        9, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::oteldemo::PlaceOrderRequest, _impl_.user_id_),
         PROTOBUF_FIELD_OFFSET(::oteldemo::PlaceOrderRequest, _impl_.user_currency_),
         PROTOBUF_FIELD_OFFSET(::oteldemo::PlaceOrderRequest, _impl_.address_),
         PROTOBUF_FIELD_OFFSET(::oteldemo::PlaceOrderRequest, _impl_.email_),
         PROTOBUF_FIELD_OFFSET(::oteldemo::PlaceOrderRequest, _impl_.credit_card_),
+        PROTOBUF_FIELD_OFFSET(::oteldemo::PlaceOrderRequest, _impl_.promo_code_),
         0,
         1,
-        3,
-        2,
         4,
+        2,
+        5,
+        3,
         0x081, // bitmap
         PROTOBUF_FIELD_OFFSET(::oteldemo::PlaceOrderResponse, _impl_._has_bits_),
         4, // hasbit index offset
@@ -1476,23 +1489,23 @@ static const ::_pbi::MigrationSchema
         {143, sizeof(::oteldemo::ChargeResponse)},
         {148, sizeof(::oteldemo::OrderItem)},
         {155, sizeof(::oteldemo::OrderResult)},
-        {168, sizeof(::oteldemo::SendOrderConfirmationRequest)},
-        {175, sizeof(::oteldemo::PlaceOrderRequest)},
-        {188, sizeof(::oteldemo::PlaceOrderResponse)},
-        {193, sizeof(::oteldemo::AdRequest)},
-        {195, sizeof(::oteldemo::AdResponse)},
-        {197, sizeof(::oteldemo::Ad)},
-        {204, sizeof(::oteldemo::Flag)},
-        {213, sizeof(::oteldemo::GetFlagRequest)},
-        {218, sizeof(::oteldemo::GetFlagResponse)},
-        {223, sizeof(::oteldemo::CreateFlagRequest)},
-        {232, sizeof(::oteldemo::CreateFlagResponse)},
-        {237, sizeof(::oteldemo::UpdateFlagRequest)},
-        {244, sizeof(::oteldemo::UpdateFlagResponse)},
-        {245, sizeof(::oteldemo::ListFlagsRequest)},
-        {246, sizeof(::oteldemo::ListFlagsResponse)},
-        {248, sizeof(::oteldemo::DeleteFlagRequest)},
-        {253, sizeof(::oteldemo::DeleteFlagResponse)},
+        {172, sizeof(::oteldemo::SendOrderConfirmationRequest)},
+        {179, sizeof(::oteldemo::PlaceOrderRequest)},
+        {194, sizeof(::oteldemo::PlaceOrderResponse)},
+        {199, sizeof(::oteldemo::AdRequest)},
+        {201, sizeof(::oteldemo::AdResponse)},
+        {203, sizeof(::oteldemo::Ad)},
+        {210, sizeof(::oteldemo::Flag)},
+        {219, sizeof(::oteldemo::GetFlagRequest)},
+        {224, sizeof(::oteldemo::GetFlagResponse)},
+        {229, sizeof(::oteldemo::CreateFlagRequest)},
+        {238, sizeof(::oteldemo::CreateFlagResponse)},
+        {243, sizeof(::oteldemo::UpdateFlagRequest)},
+        {250, sizeof(::oteldemo::UpdateFlagResponse)},
+        {251, sizeof(::oteldemo::ListFlagsRequest)},
+        {252, sizeof(::oteldemo::ListFlagsResponse)},
+        {254, sizeof(::oteldemo::DeleteFlagRequest)},
+        {259, sizeof(::oteldemo::DeleteFlagResponse)},
 };
 static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::oteldemo::_CartItem_default_instance_._instance,
@@ -1582,81 +1595,83 @@ const char descriptor_table_protodef_demo_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIA
     "(\0132\030.oteldemo.CreditCardInfo\"(\n\016ChargeRe"
     "sponse\022\026\n\016transaction_id\030\001 \001(\t\"L\n\tOrderI"
     "tem\022 \n\004item\030\001 \001(\0132\022.oteldemo.CartItem\022\035\n"
-    "\004cost\030\002 \001(\0132\017.oteldemo.Money\"\266\001\n\013OrderRe"
+    "\004cost\030\002 \001(\0132\017.oteldemo.Money\"\364\001\n\013OrderRe"
     "sult\022\020\n\010order_id\030\001 \001(\t\022\034\n\024shipping_track"
     "ing_id\030\002 \001(\t\022&\n\rshipping_cost\030\003 \001(\0132\017.ot"
     "eldemo.Money\022+\n\020shipping_address\030\004 \001(\0132\021"
     ".oteldemo.Address\022\"\n\005items\030\005 \003(\0132\023.oteld"
-    "emo.OrderItem\"S\n\034SendOrderConfirmationRe"
-    "quest\022\r\n\005email\030\001 \001(\t\022$\n\005order\030\002 \001(\0132\025.ot"
-    "eldemo.OrderResult\"\235\001\n\021PlaceOrderRequest"
-    "\022\017\n\007user_id\030\001 \001(\t\022\025\n\ruser_currency\030\002 \001(\t"
-    "\022\"\n\007address\030\003 \001(\0132\021.oteldemo.Address\022\r\n\005"
-    "email\030\005 \001(\t\022-\n\013credit_card\030\006 \001(\0132\030.oteld"
-    "emo.CreditCardInfo\":\n\022PlaceOrderResponse"
-    "\022$\n\005order\030\001 \001(\0132\025.oteldemo.OrderResult\"!"
-    "\n\tAdRequest\022\024\n\014context_keys\030\001 \003(\t\"\'\n\nAdR"
-    "esponse\022\031\n\003ads\030\001 \003(\0132\014.oteldemo.Ad\"(\n\002Ad"
-    "\022\024\n\014redirect_url\030\001 \001(\t\022\014\n\004text\030\002 \001(\t\":\n\004"
-    "Flag\022\014\n\004name\030\001 \001(\t\022\023\n\013description\030\002 \001(\t\022"
-    "\017\n\007enabled\030\003 \001(\010\"\036\n\016GetFlagRequest\022\014\n\004na"
-    "me\030\001 \001(\t\"/\n\017GetFlagResponse\022\034\n\004flag\030\001 \001("
-    "\0132\016.oteldemo.Flag\"G\n\021CreateFlagRequest\022\014"
-    "\n\004name\030\001 \001(\t\022\023\n\013description\030\002 \001(\t\022\017\n\007ena"
-    "bled\030\003 \001(\010\"2\n\022CreateFlagResponse\022\034\n\004flag"
-    "\030\001 \001(\0132\016.oteldemo.Flag\"2\n\021UpdateFlagRequ"
-    "est\022\014\n\004name\030\001 \001(\t\022\017\n\007enabled\030\002 \001(\010\"\024\n\022Up"
-    "dateFlagResponse\"\022\n\020ListFlagsRequest\"1\n\021"
-    "ListFlagsResponse\022\034\n\004flag\030\001 \003(\0132\016.otelde"
-    "mo.Flag\"!\n\021DeleteFlagRequest\022\014\n\004name\030\001 \001"
-    "(\t\"\024\n\022DeleteFlagResponse2\270\001\n\013CartService"
-    "\0226\n\007AddItem\022\030.oteldemo.AddItemRequest\032\017."
-    "oteldemo.Empty\"\000\0225\n\007GetCart\022\030.oteldemo.G"
-    "etCartRequest\032\016.oteldemo.Cart\"\000\022:\n\tEmpty"
-    "Cart\022\032.oteldemo.EmptyCartRequest\032\017.oteld"
-    "emo.Empty\"\0002}\n\025RecommendationService\022d\n\023"
-    "ListRecommendations\022$.oteldemo.ListRecom"
-    "mendationsRequest\032%.oteldemo.ListRecomme"
-    "ndationsResponse\"\0002\361\001\n\025ProductCatalogSer"
-    "vice\022A\n\014ListProducts\022\017.oteldemo.Empty\032\036."
-    "oteldemo.ListProductsResponse\"\000\022>\n\nGetPr"
-    "oduct\022\033.oteldemo.GetProductRequest\032\021.ote"
-    "ldemo.Product\"\000\022U\n\016SearchProducts\022\037.otel"
-    "demo.SearchProductsRequest\032 .oteldemo.Se"
-    "archProductsResponse\"\0002\236\001\n\017ShippingServi"
-    "ce\022C\n\010GetQuote\022\031.oteldemo.GetQuoteReques"
-    "t\032\032.oteldemo.GetQuoteResponse\"\000\022F\n\tShipO"
-    "rder\022\032.oteldemo.ShipOrderRequest\032\033.oteld"
-    "emo.ShipOrderResponse\"\0002\253\001\n\017CurrencyServ"
-    "ice\022U\n\026GetSupportedCurrencies\022\017.oteldemo"
-    ".Empty\032(.oteldemo.GetSupportedCurrencies"
-    "Response\"\000\022A\n\007Convert\022#.oteldemo.Currenc"
-    "yConversionRequest\032\017.oteldemo.Money\"\0002O\n"
-    "\016PaymentService\022=\n\006Charge\022\027.oteldemo.Cha"
-    "rgeRequest\032\030.oteldemo.ChargeResponse\"\0002b"
-    "\n\014EmailService\022R\n\025SendOrderConfirmation\022"
-    "&.oteldemo.SendOrderConfirmationRequest\032"
-    "\017.oteldemo.Empty\"\0002\\\n\017CheckoutService\022I\n"
-    "\nPlaceOrder\022\033.oteldemo.PlaceOrderRequest"
-    "\032\034.oteldemo.PlaceOrderResponse\"\0002B\n\tAdSe"
-    "rvice\0225\n\006GetAds\022\023.oteldemo.AdRequest\032\024.o"
-    "teldemo.AdResponse\"\0002\377\002\n\022FeatureFlagServ"
-    "ice\022@\n\007GetFlag\022\030.oteldemo.GetFlagRequest"
-    "\032\031.oteldemo.GetFlagResponse\"\000\022I\n\nCreateF"
-    "lag\022\033.oteldemo.CreateFlagRequest\032\034.oteld"
-    "emo.CreateFlagResponse\"\000\022I\n\nUpdateFlag\022\033"
-    ".oteldemo.UpdateFlagRequest\032\034.oteldemo.U"
-    "pdateFlagResponse\"\000\022F\n\tListFlags\022\032.oteld"
-    "emo.ListFlagsRequest\032\033.oteldemo.ListFlag"
-    "sResponse\"\000\022I\n\nDeleteFlag\022\033.oteldemo.Del"
-    "eteFlagRequest\032\034.oteldemo.DeleteFlagResp"
-    "onse\"\000B\023Z\021genproto/oteldemob\006proto3"
+    "emo.OrderItem\022\022\n\npromo_code\030\006 \001(\t\022(\n\017dis"
+    "count_amount\030\007 \001(\0132\017.oteldemo.Money\"S\n\034S"
+    "endOrderConfirmationRequest\022\r\n\005email\030\001 \001"
+    "(\t\022$\n\005order\030\002 \001(\0132\025.oteldemo.OrderResult"
+    "\"\261\001\n\021PlaceOrderRequest\022\017\n\007user_id\030\001 \001(\t\022"
+    "\025\n\ruser_currency\030\002 \001(\t\022\"\n\007address\030\003 \001(\0132"
+    "\021.oteldemo.Address\022\r\n\005email\030\005 \001(\t\022-\n\013cre"
+    "dit_card\030\006 \001(\0132\030.oteldemo.CreditCardInfo"
+    "\022\022\n\npromo_code\030\007 \001(\t\":\n\022PlaceOrderRespon"
+    "se\022$\n\005order\030\001 \001(\0132\025.oteldemo.OrderResult"
+    "\"!\n\tAdRequest\022\024\n\014context_keys\030\001 \003(\t\"\'\n\nA"
+    "dResponse\022\031\n\003ads\030\001 \003(\0132\014.oteldemo.Ad\"(\n\002"
+    "Ad\022\024\n\014redirect_url\030\001 \001(\t\022\014\n\004text\030\002 \001(\t\":"
+    "\n\004Flag\022\014\n\004name\030\001 \001(\t\022\023\n\013description\030\002 \001("
+    "\t\022\017\n\007enabled\030\003 \001(\010\"\036\n\016GetFlagRequest\022\014\n\004"
+    "name\030\001 \001(\t\"/\n\017GetFlagResponse\022\034\n\004flag\030\001 "
+    "\001(\0132\016.oteldemo.Flag\"G\n\021CreateFlagRequest"
+    "\022\014\n\004name\030\001 \001(\t\022\023\n\013description\030\002 \001(\t\022\017\n\007e"
+    "nabled\030\003 \001(\010\"2\n\022CreateFlagResponse\022\034\n\004fl"
+    "ag\030\001 \001(\0132\016.oteldemo.Flag\"2\n\021UpdateFlagRe"
+    "quest\022\014\n\004name\030\001 \001(\t\022\017\n\007enabled\030\002 \001(\010\"\024\n\022"
+    "UpdateFlagResponse\"\022\n\020ListFlagsRequest\"1"
+    "\n\021ListFlagsResponse\022\034\n\004flag\030\001 \003(\0132\016.otel"
+    "demo.Flag\"!\n\021DeleteFlagRequest\022\014\n\004name\030\001"
+    " \001(\t\"\024\n\022DeleteFlagResponse2\270\001\n\013CartServi"
+    "ce\0226\n\007AddItem\022\030.oteldemo.AddItemRequest\032"
+    "\017.oteldemo.Empty\"\000\0225\n\007GetCart\022\030.oteldemo"
+    ".GetCartRequest\032\016.oteldemo.Cart\"\000\022:\n\tEmp"
+    "tyCart\022\032.oteldemo.EmptyCartRequest\032\017.ote"
+    "ldemo.Empty\"\0002}\n\025RecommendationService\022d"
+    "\n\023ListRecommendations\022$.oteldemo.ListRec"
+    "ommendationsRequest\032%.oteldemo.ListRecom"
+    "mendationsResponse\"\0002\361\001\n\025ProductCatalogS"
+    "ervice\022A\n\014ListProducts\022\017.oteldemo.Empty\032"
+    "\036.oteldemo.ListProductsResponse\"\000\022>\n\nGet"
+    "Product\022\033.oteldemo.GetProductRequest\032\021.o"
+    "teldemo.Product\"\000\022U\n\016SearchProducts\022\037.ot"
+    "eldemo.SearchProductsRequest\032 .oteldemo."
+    "SearchProductsResponse\"\0002\236\001\n\017ShippingSer"
+    "vice\022C\n\010GetQuote\022\031.oteldemo.GetQuoteRequ"
+    "est\032\032.oteldemo.GetQuoteResponse\"\000\022F\n\tShi"
+    "pOrder\022\032.oteldemo.ShipOrderRequest\032\033.ote"
+    "ldemo.ShipOrderResponse\"\0002\253\001\n\017CurrencySe"
+    "rvice\022U\n\026GetSupportedCurrencies\022\017.otelde"
+    "mo.Empty\032(.oteldemo.GetSupportedCurrenci"
+    "esResponse\"\000\022A\n\007Convert\022#.oteldemo.Curre"
+    "ncyConversionRequest\032\017.oteldemo.Money\"\0002"
+    "O\n\016PaymentService\022=\n\006Charge\022\027.oteldemo.C"
+    "hargeRequest\032\030.oteldemo.ChargeResponse\"\000"
+    "2b\n\014EmailService\022R\n\025SendOrderConfirmatio"
+    "n\022&.oteldemo.SendOrderConfirmationReques"
+    "t\032\017.oteldemo.Empty\"\0002\\\n\017CheckoutService\022"
+    "I\n\nPlaceOrder\022\033.oteldemo.PlaceOrderReque"
+    "st\032\034.oteldemo.PlaceOrderResponse\"\0002B\n\tAd"
+    "Service\0225\n\006GetAds\022\023.oteldemo.AdRequest\032\024"
+    ".oteldemo.AdResponse\"\0002\377\002\n\022FeatureFlagSe"
+    "rvice\022@\n\007GetFlag\022\030.oteldemo.GetFlagReque"
+    "st\032\031.oteldemo.GetFlagResponse\"\000\022I\n\nCreat"
+    "eFlag\022\033.oteldemo.CreateFlagRequest\032\034.ote"
+    "ldemo.CreateFlagResponse\"\000\022I\n\nUpdateFlag"
+    "\022\033.oteldemo.UpdateFlagRequest\032\034.oteldemo"
+    ".UpdateFlagResponse\"\000\022F\n\tListFlags\022\032.ote"
+    "ldemo.ListFlagsRequest\032\033.oteldemo.ListFl"
+    "agsResponse\"\000\022I\n\nDeleteFlag\022\033.oteldemo.D"
+    "eleteFlagRequest\032\034.oteldemo.DeleteFlagRe"
+    "sponse\"\000B\023Z\021genproto/oteldemob\006proto3"
 };
 static ::absl::once_flag descriptor_table_demo_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_demo_2eproto = {
     false,
     false,
-    4395,
+    4477,
     descriptor_table_protodef_demo_2eproto,
     "demo.proto",
     &descriptor_table_demo_2eproto_once,
@@ -9015,7 +9030,8 @@ PROTOBUF_NDEBUG_INLINE OrderResult::Impl_::Impl_(
         _cached_size_{0},
         items_{visibility, arena, from.items_},
         order_id_(arena, from.order_id_),
-        shipping_tracking_id_(arena, from.shipping_tracking_id_) {}
+        shipping_tracking_id_(arena, from.shipping_tracking_id_),
+        promo_code_(arena, from.promo_code_) {}
 
 OrderResult::OrderResult(
     ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
@@ -9031,11 +9047,14 @@ OrderResult::OrderResult(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
   ::uint32_t cached_has_bits = _impl_._has_bits_[0];
-  _impl_.shipping_cost_ = ((cached_has_bits & 0x00000004u) != 0)
+  _impl_.shipping_cost_ = ((cached_has_bits & 0x00000008u) != 0)
                 ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.shipping_cost_)
                 : nullptr;
-  _impl_.shipping_address_ = ((cached_has_bits & 0x00000008u) != 0)
+  _impl_.shipping_address_ = ((cached_has_bits & 0x00000010u) != 0)
                 ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.shipping_address_)
+                : nullptr;
+  _impl_.discount_amount_ = ((cached_has_bits & 0x00000020u) != 0)
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.discount_amount_)
                 : nullptr;
 
   // @@protoc_insertion_point(copy_constructor:oteldemo.OrderResult)
@@ -9046,16 +9065,17 @@ PROTOBUF_NDEBUG_INLINE OrderResult::Impl_::Impl_(
       : _cached_size_{0},
         items_{visibility, arena},
         order_id_(arena),
-        shipping_tracking_id_(arena) {}
+        shipping_tracking_id_(arena),
+        promo_code_(arena) {}
 
 inline void OrderResult::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
   ::memset(reinterpret_cast<char *>(&_impl_) +
                offsetof(Impl_, shipping_cost_),
            0,
-           offsetof(Impl_, shipping_address_) -
+           offsetof(Impl_, discount_amount_) -
                offsetof(Impl_, shipping_cost_) +
-               sizeof(Impl_::shipping_address_));
+               sizeof(Impl_::discount_amount_));
 }
 OrderResult::~OrderResult() {
   // @@protoc_insertion_point(destructor:oteldemo.OrderResult)
@@ -9067,8 +9087,10 @@ inline void OrderResult::SharedDtor(MessageLite& self) {
   ABSL_DCHECK(this_.GetArena() == nullptr);
   this_._impl_.order_id_.Destroy();
   this_._impl_.shipping_tracking_id_.Destroy();
+  this_._impl_.promo_code_.Destroy();
   delete this_._impl_.shipping_cost_;
   delete this_._impl_.shipping_address_;
+  delete this_._impl_.discount_amount_;
   this_._impl_.~Impl_();
 }
 
@@ -9127,17 +9149,17 @@ OrderResult::GetClassData() const {
   return OrderResult_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<3, 5, 3, 57, 2>
+const ::_pbi::TcParseTable<3, 7, 4, 67, 2>
 OrderResult::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(OrderResult, _impl_._has_bits_),
     0, // no _extensions_
-    5, 56,  // max_field_number, fast_idx_mask
+    7, 56,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967264,  // skipmap
+    4294967168,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    5,  // num_field_entries
-    3,  // num_aux_entries
+    7,  // num_field_entries
+    4,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     OrderResult_class_data_.base(),
     nullptr,  // post_loop_handler
@@ -9155,15 +9177,19 @@ OrderResult::_table_ = {
      {18, 1, 0, PROTOBUF_FIELD_OFFSET(OrderResult, _impl_.shipping_tracking_id_)}},
     // .oteldemo.Money shipping_cost = 3;
     {::_pbi::TcParser::FastMtS1,
-     {26, 2, 0, PROTOBUF_FIELD_OFFSET(OrderResult, _impl_.shipping_cost_)}},
+     {26, 3, 0, PROTOBUF_FIELD_OFFSET(OrderResult, _impl_.shipping_cost_)}},
     // .oteldemo.Address shipping_address = 4;
     {::_pbi::TcParser::FastMtS1,
-     {34, 3, 1, PROTOBUF_FIELD_OFFSET(OrderResult, _impl_.shipping_address_)}},
+     {34, 4, 1, PROTOBUF_FIELD_OFFSET(OrderResult, _impl_.shipping_address_)}},
     // repeated .oteldemo.OrderItem items = 5;
     {::_pbi::TcParser::FastMtR1,
      {42, 63, 2, PROTOBUF_FIELD_OFFSET(OrderResult, _impl_.items_)}},
-    {::_pbi::TcParser::MiniParse, {}},
-    {::_pbi::TcParser::MiniParse, {}},
+    // string promo_code = 6;
+    {::_pbi::TcParser::FastUS1,
+     {50, 2, 0, PROTOBUF_FIELD_OFFSET(OrderResult, _impl_.promo_code_)}},
+    // .oteldemo.Money discount_amount = 7;
+    {::_pbi::TcParser::FastMtS1,
+     {58, 5, 3, PROTOBUF_FIELD_OFFSET(OrderResult, _impl_.discount_amount_)}},
   }}, {{
     65535, 65535
   }}, {{
@@ -9174,25 +9200,33 @@ OrderResult::_table_ = {
     {PROTOBUF_FIELD_OFFSET(OrderResult, _impl_.shipping_tracking_id_), _Internal::kHasBitsOffset + 1, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // .oteldemo.Money shipping_cost = 3;
-    {PROTOBUF_FIELD_OFFSET(OrderResult, _impl_.shipping_cost_), _Internal::kHasBitsOffset + 2, 0,
+    {PROTOBUF_FIELD_OFFSET(OrderResult, _impl_.shipping_cost_), _Internal::kHasBitsOffset + 3, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // .oteldemo.Address shipping_address = 4;
-    {PROTOBUF_FIELD_OFFSET(OrderResult, _impl_.shipping_address_), _Internal::kHasBitsOffset + 3, 1,
+    {PROTOBUF_FIELD_OFFSET(OrderResult, _impl_.shipping_address_), _Internal::kHasBitsOffset + 4, 1,
     (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // repeated .oteldemo.OrderItem items = 5;
     {PROTOBUF_FIELD_OFFSET(OrderResult, _impl_.items_), -1, 2,
     (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
+    // string promo_code = 6;
+    {PROTOBUF_FIELD_OFFSET(OrderResult, _impl_.promo_code_), _Internal::kHasBitsOffset + 2, 0,
+    (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // .oteldemo.Money discount_amount = 7;
+    {PROTOBUF_FIELD_OFFSET(OrderResult, _impl_.discount_amount_), _Internal::kHasBitsOffset + 5, 3,
+    (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
   }},
   {{
       {::_pbi::TcParser::GetTable<::oteldemo::Money>()},
       {::_pbi::TcParser::GetTable<::oteldemo::Address>()},
       {::_pbi::TcParser::GetTable<::oteldemo::OrderItem>()},
+      {::_pbi::TcParser::GetTable<::oteldemo::Money>()},
   }},
   {{
-    "\24\10\24\0\0\0\0\0"
+    "\24\10\24\0\0\0\12\0"
     "oteldemo.OrderResult"
     "order_id"
     "shipping_tracking_id"
+    "promo_code"
   }},
 };
 PROTOBUF_NOINLINE void OrderResult::Clear() {
@@ -9204,7 +9238,7 @@ PROTOBUF_NOINLINE void OrderResult::Clear() {
 
   _impl_.items_.Clear();
   cached_has_bits = _impl_._has_bits_[0];
-  if ((cached_has_bits & 0x0000000fu) != 0) {
+  if ((cached_has_bits & 0x0000003fu) != 0) {
     if ((cached_has_bits & 0x00000001u) != 0) {
       _impl_.order_id_.ClearNonDefaultToEmpty();
     }
@@ -9212,12 +9246,19 @@ PROTOBUF_NOINLINE void OrderResult::Clear() {
       _impl_.shipping_tracking_id_.ClearNonDefaultToEmpty();
     }
     if ((cached_has_bits & 0x00000004u) != 0) {
+      _impl_.promo_code_.ClearNonDefaultToEmpty();
+    }
+    if ((cached_has_bits & 0x00000008u) != 0) {
       ABSL_DCHECK(_impl_.shipping_cost_ != nullptr);
       _impl_.shipping_cost_->Clear();
     }
-    if ((cached_has_bits & 0x00000008u) != 0) {
+    if ((cached_has_bits & 0x00000010u) != 0) {
       ABSL_DCHECK(_impl_.shipping_address_ != nullptr);
       _impl_.shipping_address_->Clear();
+    }
+    if ((cached_has_bits & 0x00000020u) != 0) {
+      ABSL_DCHECK(_impl_.discount_amount_ != nullptr);
+      _impl_.discount_amount_->Clear();
     }
   }
   _impl_._has_bits_.Clear();
@@ -9261,14 +9302,14 @@ PROTOBUF_NOINLINE void OrderResult::Clear() {
 
   cached_has_bits = this_._impl_._has_bits_[0];
   // .oteldemo.Money shipping_cost = 3;
-  if ((cached_has_bits & 0x00000004u) != 0) {
+  if ((cached_has_bits & 0x00000008u) != 0) {
     target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
         3, *this_._impl_.shipping_cost_, this_._impl_.shipping_cost_->GetCachedSize(), target,
         stream);
   }
 
   // .oteldemo.Address shipping_address = 4;
-  if ((cached_has_bits & 0x00000008u) != 0) {
+  if ((cached_has_bits & 0x00000010u) != 0) {
     target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
         4, *this_._impl_.shipping_address_, this_._impl_.shipping_address_->GetCachedSize(), target,
         stream);
@@ -9283,6 +9324,23 @@ PROTOBUF_NOINLINE void OrderResult::Clear() {
         ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
             5, repfield, repfield.GetCachedSize(),
             target, stream);
+  }
+
+  // string promo_code = 6;
+  if ((cached_has_bits & 0x00000004u) != 0) {
+    if (!this_._internal_promo_code().empty()) {
+      const ::std::string& _s = this_._internal_promo_code();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "oteldemo.OrderResult.promo_code");
+      target = stream->WriteStringMaybeAliased(6, _s, target);
+    }
+  }
+
+  // .oteldemo.Money discount_amount = 7;
+  if ((cached_has_bits & 0x00000020u) != 0) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        7, *this_._impl_.discount_amount_, this_._impl_.discount_amount_->GetCachedSize(), target,
+        stream);
   }
 
   if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
@@ -9319,7 +9377,7 @@ PROTOBUF_NOINLINE void OrderResult::Clear() {
     }
   }
   cached_has_bits = this_._impl_._has_bits_[0];
-  if ((cached_has_bits & 0x0000000fu) != 0) {
+  if ((cached_has_bits & 0x0000003fu) != 0) {
     // string order_id = 1;
     if ((cached_has_bits & 0x00000001u) != 0) {
       if (!this_._internal_order_id().empty()) {
@@ -9334,15 +9392,27 @@ PROTOBUF_NOINLINE void OrderResult::Clear() {
                                         this_._internal_shipping_tracking_id());
       }
     }
-    // .oteldemo.Money shipping_cost = 3;
+    // string promo_code = 6;
     if ((cached_has_bits & 0x00000004u) != 0) {
+      if (!this_._internal_promo_code().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_promo_code());
+      }
+    }
+    // .oteldemo.Money shipping_cost = 3;
+    if ((cached_has_bits & 0x00000008u) != 0) {
       total_size += 1 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.shipping_cost_);
     }
     // .oteldemo.Address shipping_address = 4;
-    if ((cached_has_bits & 0x00000008u) != 0) {
+    if ((cached_has_bits & 0x00000010u) != 0) {
       total_size += 1 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.shipping_address_);
+    }
+    // .oteldemo.Money discount_amount = 7;
+    if ((cached_has_bits & 0x00000020u) != 0) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.discount_amount_);
     }
   }
   return this_.MaybeComputeUnknownFieldsSize(total_size,
@@ -9361,7 +9431,7 @@ void OrderResult::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::goo
   _this->_internal_mutable_items()->MergeFrom(
       from._internal_items());
   cached_has_bits = from._impl_._has_bits_[0];
-  if ((cached_has_bits & 0x0000000fu) != 0) {
+  if ((cached_has_bits & 0x0000003fu) != 0) {
     if ((cached_has_bits & 0x00000001u) != 0) {
       if (!from._internal_order_id().empty()) {
         _this->_internal_set_order_id(from._internal_order_id());
@@ -9381,6 +9451,15 @@ void OrderResult::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::goo
       }
     }
     if ((cached_has_bits & 0x00000004u) != 0) {
+      if (!from._internal_promo_code().empty()) {
+        _this->_internal_set_promo_code(from._internal_promo_code());
+      } else {
+        if (_this->_impl_.promo_code_.IsDefault()) {
+          _this->_internal_set_promo_code("");
+        }
+      }
+    }
+    if ((cached_has_bits & 0x00000008u) != 0) {
       ABSL_DCHECK(from._impl_.shipping_cost_ != nullptr);
       if (_this->_impl_.shipping_cost_ == nullptr) {
         _this->_impl_.shipping_cost_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.shipping_cost_);
@@ -9388,12 +9467,20 @@ void OrderResult::MergeImpl(::google::protobuf::MessageLite& to_msg, const ::goo
         _this->_impl_.shipping_cost_->MergeFrom(*from._impl_.shipping_cost_);
       }
     }
-    if ((cached_has_bits & 0x00000008u) != 0) {
+    if ((cached_has_bits & 0x00000010u) != 0) {
       ABSL_DCHECK(from._impl_.shipping_address_ != nullptr);
       if (_this->_impl_.shipping_address_ == nullptr) {
         _this->_impl_.shipping_address_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.shipping_address_);
       } else {
         _this->_impl_.shipping_address_->MergeFrom(*from._impl_.shipping_address_);
+      }
+    }
+    if ((cached_has_bits & 0x00000020u) != 0) {
+      ABSL_DCHECK(from._impl_.discount_amount_ != nullptr);
+      if (_this->_impl_.discount_amount_ == nullptr) {
+        _this->_impl_.discount_amount_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.discount_amount_);
+      } else {
+        _this->_impl_.discount_amount_->MergeFrom(*from._impl_.discount_amount_);
       }
     }
   }
@@ -9418,9 +9505,10 @@ void OrderResult::InternalSwap(OrderResult* PROTOBUF_RESTRICT PROTOBUF_NONNULL o
   _impl_.items_.InternalSwap(&other->_impl_.items_);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.order_id_, &other->_impl_.order_id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.shipping_tracking_id_, &other->_impl_.shipping_tracking_id_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.promo_code_, &other->_impl_.promo_code_, arena);
   ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(OrderResult, _impl_.shipping_address_)
-      + sizeof(OrderResult::_impl_.shipping_address_)
+      PROTOBUF_FIELD_OFFSET(OrderResult, _impl_.discount_amount_)
+      + sizeof(OrderResult::_impl_.discount_amount_)
       - PROTOBUF_FIELD_OFFSET(OrderResult, _impl_.shipping_cost_)>(
           reinterpret_cast<char*>(&_impl_.shipping_cost_),
           reinterpret_cast<char*>(&other->_impl_.shipping_cost_));
@@ -9764,7 +9852,8 @@ PROTOBUF_NDEBUG_INLINE PlaceOrderRequest::Impl_::Impl_(
         _cached_size_{0},
         user_id_(arena, from.user_id_),
         user_currency_(arena, from.user_currency_),
-        email_(arena, from.email_) {}
+        email_(arena, from.email_),
+        promo_code_(arena, from.promo_code_) {}
 
 PlaceOrderRequest::PlaceOrderRequest(
     ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
@@ -9780,10 +9869,10 @@ PlaceOrderRequest::PlaceOrderRequest(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
   ::uint32_t cached_has_bits = _impl_._has_bits_[0];
-  _impl_.address_ = ((cached_has_bits & 0x00000008u) != 0)
+  _impl_.address_ = ((cached_has_bits & 0x00000010u) != 0)
                 ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.address_)
                 : nullptr;
-  _impl_.credit_card_ = ((cached_has_bits & 0x00000010u) != 0)
+  _impl_.credit_card_ = ((cached_has_bits & 0x00000020u) != 0)
                 ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.credit_card_)
                 : nullptr;
 
@@ -9795,7 +9884,8 @@ PROTOBUF_NDEBUG_INLINE PlaceOrderRequest::Impl_::Impl_(
       : _cached_size_{0},
         user_id_(arena),
         user_currency_(arena),
-        email_(arena) {}
+        email_(arena),
+        promo_code_(arena) {}
 
 inline void PlaceOrderRequest::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
@@ -9817,6 +9907,7 @@ inline void PlaceOrderRequest::SharedDtor(MessageLite& self) {
   this_._impl_.user_id_.Destroy();
   this_._impl_.user_currency_.Destroy();
   this_._impl_.email_.Destroy();
+  this_._impl_.promo_code_.Destroy();
   delete this_._impl_.address_;
   delete this_._impl_.credit_card_;
   this_._impl_.~Impl_();
@@ -9865,16 +9956,16 @@ PlaceOrderRequest::GetClassData() const {
   return PlaceOrderRequest_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<3, 5, 2, 60, 2>
+const ::_pbi::TcParseTable<3, 6, 2, 70, 2>
 PlaceOrderRequest::_table_ = {
   {
     PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_._has_bits_),
     0, // no _extensions_
-    6, 56,  // max_field_number, fast_idx_mask
+    7, 56,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967240,  // skipmap
+    4294967176,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    5,  // num_field_entries
+    6,  // num_field_entries
     2,  // num_aux_entries
     offsetof(decltype(_table_), aux_entries),
     PlaceOrderRequest_class_data_.base(),
@@ -9893,15 +9984,17 @@ PlaceOrderRequest::_table_ = {
      {18, 1, 0, PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.user_currency_)}},
     // .oteldemo.Address address = 3;
     {::_pbi::TcParser::FastMtS1,
-     {26, 3, 0, PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.address_)}},
+     {26, 4, 0, PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.address_)}},
     {::_pbi::TcParser::MiniParse, {}},
     // string email = 5;
     {::_pbi::TcParser::FastUS1,
      {42, 2, 0, PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.email_)}},
     // .oteldemo.CreditCardInfo credit_card = 6;
     {::_pbi::TcParser::FastMtS1,
-     {50, 4, 1, PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.credit_card_)}},
-    {::_pbi::TcParser::MiniParse, {}},
+     {50, 5, 1, PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.credit_card_)}},
+    // string promo_code = 7;
+    {::_pbi::TcParser::FastUS1,
+     {58, 3, 0, PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.promo_code_)}},
   }}, {{
     65535, 65535
   }}, {{
@@ -9912,25 +10005,29 @@ PlaceOrderRequest::_table_ = {
     {PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.user_currency_), _Internal::kHasBitsOffset + 1, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // .oteldemo.Address address = 3;
-    {PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.address_), _Internal::kHasBitsOffset + 3, 0,
+    {PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.address_), _Internal::kHasBitsOffset + 4, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
     // string email = 5;
     {PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.email_), _Internal::kHasBitsOffset + 2, 0,
     (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
     // .oteldemo.CreditCardInfo credit_card = 6;
-    {PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.credit_card_), _Internal::kHasBitsOffset + 4, 1,
+    {PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.credit_card_), _Internal::kHasBitsOffset + 5, 1,
     (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // string promo_code = 7;
+    {PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.promo_code_), _Internal::kHasBitsOffset + 3, 0,
+    (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   {{
       {::_pbi::TcParser::GetTable<::oteldemo::Address>()},
       {::_pbi::TcParser::GetTable<::oteldemo::CreditCardInfo>()},
   }},
   {{
-    "\32\7\15\0\5\0\0\0"
+    "\32\7\15\0\5\0\12\0"
     "oteldemo.PlaceOrderRequest"
     "user_id"
     "user_currency"
     "email"
+    "promo_code"
   }},
 };
 PROTOBUF_NOINLINE void PlaceOrderRequest::Clear() {
@@ -9941,7 +10038,7 @@ PROTOBUF_NOINLINE void PlaceOrderRequest::Clear() {
   (void) cached_has_bits;
 
   cached_has_bits = _impl_._has_bits_[0];
-  if ((cached_has_bits & 0x0000001fu) != 0) {
+  if ((cached_has_bits & 0x0000003fu) != 0) {
     if ((cached_has_bits & 0x00000001u) != 0) {
       _impl_.user_id_.ClearNonDefaultToEmpty();
     }
@@ -9952,10 +10049,13 @@ PROTOBUF_NOINLINE void PlaceOrderRequest::Clear() {
       _impl_.email_.ClearNonDefaultToEmpty();
     }
     if ((cached_has_bits & 0x00000008u) != 0) {
+      _impl_.promo_code_.ClearNonDefaultToEmpty();
+    }
+    if ((cached_has_bits & 0x00000010u) != 0) {
       ABSL_DCHECK(_impl_.address_ != nullptr);
       _impl_.address_->Clear();
     }
-    if ((cached_has_bits & 0x00000010u) != 0) {
+    if ((cached_has_bits & 0x00000020u) != 0) {
       ABSL_DCHECK(_impl_.credit_card_ != nullptr);
       _impl_.credit_card_->Clear();
     }
@@ -10001,7 +10101,7 @@ PROTOBUF_NOINLINE void PlaceOrderRequest::Clear() {
 
   cached_has_bits = this_._impl_._has_bits_[0];
   // .oteldemo.Address address = 3;
-  if ((cached_has_bits & 0x00000008u) != 0) {
+  if ((cached_has_bits & 0x00000010u) != 0) {
     target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
         3, *this_._impl_.address_, this_._impl_.address_->GetCachedSize(), target,
         stream);
@@ -10018,10 +10118,20 @@ PROTOBUF_NOINLINE void PlaceOrderRequest::Clear() {
   }
 
   // .oteldemo.CreditCardInfo credit_card = 6;
-  if ((cached_has_bits & 0x00000010u) != 0) {
+  if ((cached_has_bits & 0x00000020u) != 0) {
     target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
         6, *this_._impl_.credit_card_, this_._impl_.credit_card_->GetCachedSize(), target,
         stream);
+  }
+
+  // string promo_code = 7;
+  if ((cached_has_bits & 0x00000008u) != 0) {
+    if (!this_._internal_promo_code().empty()) {
+      const ::std::string& _s = this_._internal_promo_code();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "oteldemo.PlaceOrderRequest.promo_code");
+      target = stream->WriteStringMaybeAliased(7, _s, target);
+    }
   }
 
   if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
@@ -10049,7 +10159,7 @@ PROTOBUF_NOINLINE void PlaceOrderRequest::Clear() {
 
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
-  if ((cached_has_bits & 0x0000001fu) != 0) {
+  if ((cached_has_bits & 0x0000003fu) != 0) {
     // string user_id = 1;
     if ((cached_has_bits & 0x00000001u) != 0) {
       if (!this_._internal_user_id().empty()) {
@@ -10071,13 +10181,20 @@ PROTOBUF_NOINLINE void PlaceOrderRequest::Clear() {
                                         this_._internal_email());
       }
     }
-    // .oteldemo.Address address = 3;
+    // string promo_code = 7;
     if ((cached_has_bits & 0x00000008u) != 0) {
+      if (!this_._internal_promo_code().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_promo_code());
+      }
+    }
+    // .oteldemo.Address address = 3;
+    if ((cached_has_bits & 0x00000010u) != 0) {
       total_size += 1 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.address_);
     }
     // .oteldemo.CreditCardInfo credit_card = 6;
-    if ((cached_has_bits & 0x00000010u) != 0) {
+    if ((cached_has_bits & 0x00000020u) != 0) {
       total_size += 1 +
                     ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.credit_card_);
     }
@@ -10096,7 +10213,7 @@ void PlaceOrderRequest::MergeImpl(::google::protobuf::MessageLite& to_msg, const
   (void) cached_has_bits;
 
   cached_has_bits = from._impl_._has_bits_[0];
-  if ((cached_has_bits & 0x0000001fu) != 0) {
+  if ((cached_has_bits & 0x0000003fu) != 0) {
     if ((cached_has_bits & 0x00000001u) != 0) {
       if (!from._internal_user_id().empty()) {
         _this->_internal_set_user_id(from._internal_user_id());
@@ -10125,6 +10242,15 @@ void PlaceOrderRequest::MergeImpl(::google::protobuf::MessageLite& to_msg, const
       }
     }
     if ((cached_has_bits & 0x00000008u) != 0) {
+      if (!from._internal_promo_code().empty()) {
+        _this->_internal_set_promo_code(from._internal_promo_code());
+      } else {
+        if (_this->_impl_.promo_code_.IsDefault()) {
+          _this->_internal_set_promo_code("");
+        }
+      }
+    }
+    if ((cached_has_bits & 0x00000010u) != 0) {
       ABSL_DCHECK(from._impl_.address_ != nullptr);
       if (_this->_impl_.address_ == nullptr) {
         _this->_impl_.address_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.address_);
@@ -10132,7 +10258,7 @@ void PlaceOrderRequest::MergeImpl(::google::protobuf::MessageLite& to_msg, const
         _this->_impl_.address_->MergeFrom(*from._impl_.address_);
       }
     }
-    if ((cached_has_bits & 0x00000010u) != 0) {
+    if ((cached_has_bits & 0x00000020u) != 0) {
       ABSL_DCHECK(from._impl_.credit_card_ != nullptr);
       if (_this->_impl_.credit_card_ == nullptr) {
         _this->_impl_.credit_card_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.credit_card_);
@@ -10162,6 +10288,7 @@ void PlaceOrderRequest::InternalSwap(PlaceOrderRequest* PROTOBUF_RESTRICT PROTOB
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.user_id_, &other->_impl_.user_id_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.user_currency_, &other->_impl_.user_currency_, arena);
   ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.email_, &other->_impl_.email_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.promo_code_, &other->_impl_.promo_code_, arena);
   ::google::protobuf::internal::memswap<
       PROTOBUF_FIELD_OFFSET(PlaceOrderRequest, _impl_.credit_card_)
       + sizeof(PlaceOrderRequest::_impl_.credit_card_)

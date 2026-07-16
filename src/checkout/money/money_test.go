@@ -170,6 +170,30 @@ func TestNegate(t *testing.T) {
 	}
 }
 
+func TestPercent(t *testing.T) {
+	type args struct {
+		m       *pb.Money
+		percent uint32
+	}
+	tests := []struct {
+		name string
+		args args
+		want *pb.Money
+	}{
+		{"zero percent", args{mmc(100, 0, "USD"), 0}, mmc(0, 0, "USD")},
+		{"whole units", args{mmc(100, 0, "USD"), 10}, mmc(10, 0, "USD")},
+		{"units and nanos", args{mmc(10, 500000000, "USD"), 25}, mmc(2, 625000000, "USD")},
+		{"truncates sub-nano remainder", args{mmc(0, 5, "USD"), 15}, mmc(0, 0, "USD")},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := Percent(tt.args.m, tt.args.percent); !AreEquals(got, tt.want) {
+				t.Errorf("Percent([%v], %d) = %v, want %v", tt.args.m, tt.args.percent, got, tt.want)
+			}
+		})
+	}
+}
+
 func TestMust_pass(t *testing.T) {
 	v := Must(mm(2, 3), nil)
 	if !AreEquals(v, mm(2, 3)) {

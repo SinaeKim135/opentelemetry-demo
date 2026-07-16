@@ -7,6 +7,10 @@ the release.
 
 ## Unreleased
 
+* [checkout] Add optional `promo_code` to `PlaceOrderRequest` with an in-memory
+  promo table (`OTEL10`, `OTEL25`, expired `EXPIRED`); apply the discount to the
+  order total before charging payment and expose `promo_code`/`discount_amount`
+  on `OrderResult`
 * [email] Set `event_name` on the order-confirmation log record
   (`email.confirmation_sent`), using the OTel Ruby Logs API's `event_name`
   parameter directly.

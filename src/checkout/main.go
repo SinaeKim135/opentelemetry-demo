@@ -139,6 +139,17 @@ func initLoggerProvider() *sdklog.LoggerProvider {
 	return loggerProvider
 }
 
+type promo struct {
+	discountPercent uint32
+	active          bool
+}
+
+var promoCodes = map[string]promo{
+	"OTEL10":  {discountPercent: 10, active: true},
+	"OTEL25":  {discountPercent: 25, active: true},
+	"EXPIRED": {discountPercent: 15, active: false},
+}
+
 type checkout struct {
 	productCatalogSvcAddr string
 	cartSvcAddr           string
@@ -328,6 +339,20 @@ func (cs *checkout) PlaceOrder(ctx context.Context, req *pb.PlaceOrderRequest) (
 		}
 	}()
 
+	var discountPercent uint32
+	if req.PromoCode != "" {
+		promo, ok := promoCodes[req.PromoCode]
+		if !ok {
+			err = status.Errorf(codes.InvalidArgument, "unknown promo code %q", req.PromoCode)
+			return nil, err
+		}
+		if !promo.active {
+			err = status.Errorf(codes.FailedPrecondition, "promo code %q is expired", req.PromoCode)
+			return nil, err
+		}
+		discountPercent = promo.discountPercent
+	}
+
 	orderID, err := uuid.NewUUID()
 	if err != nil {
 		return nil, status.Errorf(codes.Internal, "failed to generate order uuid")
@@ -348,6 +373,12 @@ func (cs *checkout) PlaceOrder(ctx context.Context, req *pb.PlaceOrderRequest) (
 	for _, it := range prep.orderItems {
 		multPrice := money.MultiplySlow(it.Cost, uint32(it.GetItem().GetQuantity()))
 		total = money.Must(money.Sum(total, multPrice))
+	}
+
+	var discountAmount *pb.Money
+	if discountPercent > 0 {
+		discountAmount = money.Percent(total, discountPercent)
+		total = money.Must(money.Sum(total, money.Negate(discountAmount)))
 	}
 
 	txID, err := cs.chargeCard(ctx, total, req.CreditCard)
@@ -378,6 +409,10 @@ func (cs *checkout) PlaceOrder(ctx context.Context, req *pb.PlaceOrderRequest) (
 		ShippingCost:       prep.shippingCostLocalized,
 		ShippingAddress:    req.Address,
 		Items:              prep.orderItems,
+	}
+	if discountAmount != nil {
+		orderResult.PromoCode = req.PromoCode
+		orderResult.DiscountAmount = discountAmount
 	}
 
 	shippingCostFloat, _ := strconv.ParseFloat(fmt.Sprintf("%d.%02d", prep.shippingCostLocalized.GetUnits(), prep.shippingCostLocalized.GetNanos()/1000000000), 64)

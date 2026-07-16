@@ -173,6 +173,8 @@ export interface OrderResult {
   shippingCost: Money | undefined;
   shippingAddress: Address | undefined;
   items: OrderItem[];
+  promoCode: string;
+  discountAmount: Money | undefined;
 }
 
 export interface SendOrderConfirmationRequest {
@@ -186,6 +188,7 @@ export interface PlaceOrderRequest {
   address: Address | undefined;
   email: string;
   creditCard: CreditCardInfo | undefined;
+  promoCode: string;
 }
 
 export interface PlaceOrderResponse {
@@ -2206,7 +2209,15 @@ export const OrderItem: MessageFns<OrderItem> = {
 };
 
 function createBaseOrderResult(): OrderResult {
-  return { orderId: "", shippingTrackingId: "", shippingCost: undefined, shippingAddress: undefined, items: [] };
+  return {
+    orderId: "",
+    shippingTrackingId: "",
+    shippingCost: undefined,
+    shippingAddress: undefined,
+    items: [],
+    promoCode: "",
+    discountAmount: undefined,
+  };
 }
 
 export const OrderResult: MessageFns<OrderResult> = {
@@ -2225,6 +2236,12 @@ export const OrderResult: MessageFns<OrderResult> = {
     }
     for (const v of message.items) {
       OrderItem.encode(v!, writer.uint32(42).fork()).join();
+    }
+    if (message.promoCode !== "") {
+      writer.uint32(50).string(message.promoCode);
+    }
+    if (message.discountAmount !== undefined) {
+      Money.encode(message.discountAmount, writer.uint32(58).fork()).join();
     }
     return writer;
   },
@@ -2276,6 +2293,22 @@ export const OrderResult: MessageFns<OrderResult> = {
           message.items.push(OrderItem.decode(reader, reader.uint32()));
           continue;
         }
+        case 6: {
+          if (tag !== 50) {
+            break;
+          }
+
+          message.promoCode = reader.string();
+          continue;
+        }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.discountAmount = Money.decode(reader, reader.uint32());
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -2310,6 +2343,16 @@ export const OrderResult: MessageFns<OrderResult> = {
       items: globalThis.Array.isArray(object?.items)
         ? object.items.map((e: any) => OrderItem.fromJSON(e))
         : [],
+      promoCode: isSet(object.promoCode)
+        ? globalThis.String(object.promoCode)
+        : isSet(object.promo_code)
+        ? globalThis.String(object.promo_code)
+        : "",
+      discountAmount: isSet(object.discountAmount)
+        ? Money.fromJSON(object.discountAmount)
+        : isSet(object.discount_amount)
+        ? Money.fromJSON(object.discount_amount)
+        : undefined,
     };
   },
 
@@ -2330,6 +2373,12 @@ export const OrderResult: MessageFns<OrderResult> = {
     if (message.items?.length) {
       obj.items = message.items.map((e) => OrderItem.toJSON(e));
     }
+    if (message.promoCode !== "") {
+      obj.promoCode = message.promoCode;
+    }
+    if (message.discountAmount !== undefined) {
+      obj.discountAmount = Money.toJSON(message.discountAmount);
+    }
     return obj;
   },
 
@@ -2347,6 +2396,10 @@ export const OrderResult: MessageFns<OrderResult> = {
       ? Address.fromPartial(object.shippingAddress)
       : undefined;
     message.items = object.items?.map((e) => OrderItem.fromPartial(e)) || [];
+    message.promoCode = object.promoCode ?? "";
+    message.discountAmount = (object.discountAmount !== undefined && object.discountAmount !== null)
+      ? Money.fromPartial(object.discountAmount)
+      : undefined;
     return message;
   },
 };
@@ -2430,7 +2483,7 @@ export const SendOrderConfirmationRequest: MessageFns<SendOrderConfirmationReque
 };
 
 function createBasePlaceOrderRequest(): PlaceOrderRequest {
-  return { userId: "", userCurrency: "", address: undefined, email: "", creditCard: undefined };
+  return { userId: "", userCurrency: "", address: undefined, email: "", creditCard: undefined, promoCode: "" };
 }
 
 export const PlaceOrderRequest: MessageFns<PlaceOrderRequest> = {
@@ -2449,6 +2502,9 @@ export const PlaceOrderRequest: MessageFns<PlaceOrderRequest> = {
     }
     if (message.creditCard !== undefined) {
       CreditCardInfo.encode(message.creditCard, writer.uint32(50).fork()).join();
+    }
+    if (message.promoCode !== "") {
+      writer.uint32(58).string(message.promoCode);
     }
     return writer;
   },
@@ -2500,6 +2556,14 @@ export const PlaceOrderRequest: MessageFns<PlaceOrderRequest> = {
           message.creditCard = CreditCardInfo.decode(reader, reader.uint32());
           continue;
         }
+        case 7: {
+          if (tag !== 58) {
+            break;
+          }
+
+          message.promoCode = reader.string();
+          continue;
+        }
       }
       if ((tag & 7) === 4 || tag === 0) {
         break;
@@ -2528,6 +2592,11 @@ export const PlaceOrderRequest: MessageFns<PlaceOrderRequest> = {
         : isSet(object.credit_card)
         ? CreditCardInfo.fromJSON(object.credit_card)
         : undefined,
+      promoCode: isSet(object.promoCode)
+        ? globalThis.String(object.promoCode)
+        : isSet(object.promo_code)
+        ? globalThis.String(object.promo_code)
+        : "",
     };
   },
 
@@ -2548,6 +2617,9 @@ export const PlaceOrderRequest: MessageFns<PlaceOrderRequest> = {
     if (message.creditCard !== undefined) {
       obj.creditCard = CreditCardInfo.toJSON(message.creditCard);
     }
+    if (message.promoCode !== "") {
+      obj.promoCode = message.promoCode;
+    }
     return obj;
   },
 
@@ -2565,6 +2637,7 @@ export const PlaceOrderRequest: MessageFns<PlaceOrderRequest> = {
     message.creditCard = (object.creditCard !== undefined && object.creditCard !== null)
       ? CreditCardInfo.fromPartial(object.creditCard)
       : undefined;
+    message.promoCode = object.promoCode ?? "";
     return message;
   },
 };

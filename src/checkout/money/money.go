@@ -108,6 +108,16 @@ func Sum(l, r *pb.Money) (*pb.Money, error) {
 		CurrencyCode: l.GetCurrencyCode()}, nil
 }
 
+// Percent returns the given percentage of the amount, truncated to nanos.
+func Percent(m *pb.Money, percent uint32) *pb.Money {
+	totalNanos := m.GetUnits()*nanosMod + int64(m.GetNanos())
+	percentNanos := totalNanos * int64(percent) / 100
+	return &pb.Money{
+		Units:        percentNanos / nanosMod,
+		Nanos:        int32(percentNanos % nanosMod),
+		CurrencyCode: m.GetCurrencyCode()}
+}
+
 // MultiplySlow is a slow multiplication operation done through adding the value
 // to itself n-1 times.
 func MultiplySlow(m *pb.Money, n uint32) *pb.Money {
