@@ -1,0 +1,30 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "frontend-proxy",
+    "RequestBody": "{\"userId\":\"skyramp-nonempty-cart-user\",\"email\":\"skyramp-local-dev@example.com\",\"address\":{\"streetAddress\":\"1600 Amphitheatre Parkway\",\"city\":\"Mountain View\",\"state\":\"CA\",\"country\":\"United States\",\"zipCode\":\"94043\"},\"userCurrency\":\"USD\",\"creditCard\":{\"creditCardNumber\":\"4432-8015-6152-0454\",\"creditCardCvv\":672,\"creditCardExpirationMonth\":1,\"creditCardExpirationYear\":2030}}",
+    "ResponseBody": "{\"orderId\":\"6b5f1a2c-9d3e-4f70-8a11-2c4d6e8f0a12\",\"shippingTrackingId\":\"3d4e5f60-1a2b-3c4d-5e6f-7a8b9c0d1e2f\",\"shippingCost\":{\"currencyCode\":\"USD\",\"units\":10,\"nanos\":0},\"shippingAddress\":{\"streetAddress\":\"1600 Amphitheatre Parkway\",\"city\":\"Mountain View\",\"state\":\"CA\",\"country\":\"United States\",\"zipCode\":\"94043\"},\"items\":[{\"cost\":{\"currencyCode\":\"USD\",\"units\":101,\"nanos\":960000000},\"item\":{\"productId\":\"OLJCESPC7Z\",\"quantity\":2}}]}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/checkout",
+    "QueryParams": {
+      "currencyCode": [
+        "USD"
+      ]
+    },
+    "StatusCode": 200,
+    "Port": 8080,
+    "Timestamp": "2026-07-28T19:54:07.258Z",
+    "Scheme": "http",
+    "scenarioName": "checkout_non_empty_cart_still_succeeds"
+  }
+]

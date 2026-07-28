@@ -1,0 +1,30 @@
+[
+  {
+    "Source": "192.168.65.1:39998",
+    "Destination": "frontend-proxy",
+    "RequestBody": "{\"userId\":\"skyramp-empty-cart-user\",\"email\":\"skyramp-local-dev@example.com\",\"address\":{\"streetAddress\":\"1600 Amphitheatre Parkway\",\"city\":\"Mountain View\",\"state\":\"CA\",\"country\":\"United States\",\"zipCode\":\"94043\"},\"userCurrency\":\"USD\",\"creditCard\":{\"creditCardNumber\":\"4432-8015-6152-0454\",\"creditCardCvv\":672,\"creditCardExpirationMonth\":1,\"creditCardExpirationYear\":2030}}",
+    "ResponseBody": "{}",
+    "RequestHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "ResponseHeaders": {
+      "Content-Type": [
+        "application/json"
+      ]
+    },
+    "Method": "POST",
+    "Path": "/api/checkout",
+    "QueryParams": {
+      "currencyCode": [
+        "USD"
+      ]
+    },
+    "StatusCode": 500,
+    "Port": 8080,
+    "Timestamp": "2026-07-28T19:53:51.351Z",
+    "Scheme": "http",
+    "scenarioName": "checkout_empty_cart_rejected"
+  }
+]
