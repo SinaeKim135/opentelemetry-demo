@@ -216,6 +216,7 @@ func main() {
 	svc := new(checkout)
 	svc.httpClient = &http.Client{
 		Transport: otelhttp.NewTransport(http.DefaultTransport),
+		Timeout:   5 * time.Second,
 	}
 	svc.retry = retryConfigFromEnv()
 
@@ -597,12 +598,14 @@ func (cs *checkout) sendOrderConfirmation(ctx context.Context, email string, ord
 		return fmt.Errorf("failed to marshal order to JSON: %+v", err)
 	}
 
+	idempotencyKey := order.GetOrderId()
 	resp, err := cs.doWithRetry(ctx, "email.send-order-confirmation", func() (*http.Request, error) {
 		req, err := http.NewRequestWithContext(ctx, "POST", cs.emailSvcAddr+"/send_order_confirmation", bytes.NewBuffer(emailPayload))
 		if err != nil {
 			return nil, err
 		}
 		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Idempotency-Key", idempotencyKey)
 		return req, nil
 	})
 	if err != nil {
@@ -626,12 +629,14 @@ func (cs *checkout) shipOrder(ctx context.Context, address *pb.Address, items []
 		return "", fmt.Errorf("failed to marshal ship order request: %+v", err)
 	}
 
+	shipIdempotencyKey := uuid.New().String()
 	resp, err := cs.doWithRetry(ctx, "shipping.ship-order", func() (*http.Request, error) {
 		req, err := http.NewRequestWithContext(ctx, "POST", cs.shippingSvcAddr+"/ship-order", bytes.NewBuffer(shipPayload))
 		if err != nil {
 			return nil, err
 		}
 		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Idempotency-Key", shipIdempotencyKey)
 		return req, nil
 	})
 	if err != nil {

@@ -16,6 +16,7 @@ import (
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/metric"
+	"go.opentelemetry.io/otel/metric/noop"
 	"go.opentelemetry.io/otel/trace"
 )
 
@@ -23,6 +24,7 @@ const (
 	defaultRetryMaxAttempts = 3
 	defaultRetryBaseDelay   = 100 * time.Millisecond
 	maxRetryDelay           = 2 * time.Second
+	maxRetryAttemptsCap     = 10
 )
 
 var retryAttempts metric.Int64Counter
@@ -34,13 +36,13 @@ func initRetryMetrics() error {
 		metric.WithDescription("Outbound HTTP attempts beyond the first, by target and outcome"),
 		metric.WithUnit("{attempt}"),
 	)
+	if err != nil {
+		retryAttempts, _ = noop.NewMeterProvider().Meter("checkout").Int64Counter("demo.checkout.retry.attempts")
+	}
 	return err
 }
 
 func recordRetryAttempt(ctx context.Context, target, outcome string) {
-	if retryAttempts == nil {
-		return
-	}
 	retryAttempts.Add(ctx, 1, metric.WithAttributes(
 		attribute.String("demo.checkout.retry.target", target),
 		attribute.String("demo.checkout.retry.outcome", outcome),
@@ -60,12 +62,13 @@ func retryConfigFromEnv() retryConfig {
 	}
 
 	if v := os.Getenv("CHECKOUT_RETRY_MAX_ATTEMPTS"); v != "" {
-		if n, err := strconv.Atoi(v); err == nil && n > 0 {
+		if n, err := strconv.Atoi(v); err == nil && n > 0 && n <= maxRetryAttemptsCap {
 			cfg.maxAttempts = n
 		} else {
 			logger.Warn("ignoring invalid CHECKOUT_RETRY_MAX_ATTEMPTS",
 				slog.String("value", v),
-				slog.Int("default", cfg.maxAttempts))
+				slog.Int("default", cfg.maxAttempts),
+				slog.Int("max", maxRetryAttemptsCap))
 		}
 	}
 
