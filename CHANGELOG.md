@@ -7,6 +7,13 @@ the release.
 
 ## Unreleased
 
+* [checkout] Retry outbound HTTP calls to the shipping and email services on
+  network errors and `5xx` responses, using bounded attempts with jittered
+  exponential backoff. Each retry emits a span event and increments the
+  `demo.checkout.retry.attempts` counter, so retry behavior is visible in
+  traces and metrics. Tunable via `CHECKOUT_RETRY_MAX_ATTEMPTS` and
+  `CHECKOUT_RETRY_BASE_DELAY_MS`
+  ([#TBD](https://github.com/open-telemetry/opentelemetry-demo/pull/TBD))
 * [compose] Run `checkout`, `product-catalog`, and `shipping` with a
   read-only root filesystem (`read_only: true` plus a `/tmp` tmpfs mount),
   for container platforms that prohibit writable root filesystems. Limited

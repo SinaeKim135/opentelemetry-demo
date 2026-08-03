@@ -2,6 +2,19 @@
 
 This service provides checkout services for the application.
 
+## Configuration
+
+Outbound HTTP calls to the shipping and email services are retried on network
+errors and `5xx` responses. Two optional environment variables tune this:
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `CHECKOUT_RETRY_MAX_ATTEMPTS` | `3` | Total attempts per call, including the first |
+| `CHECKOUT_RETRY_BASE_DELAY_MS` | `100` | Base backoff delay; doubles per attempt, jittered, capped at 2s |
+
+Setting `CHECKOUT_RETRY_MAX_ATTEMPTS=1` disables retries. Each retry emits a
+span event and increments the `demo.checkout.retry.attempts` counter.
+
 ## Local Build
 
 To build the service binary, run:

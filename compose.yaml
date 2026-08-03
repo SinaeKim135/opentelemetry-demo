@@ -130,6 +130,8 @@ services:
       - FLAGD_HOST
       - FLAGD_PORT
       - CHECKOUT_PORT
+      - CHECKOUT_RETRY_MAX_ATTEMPTS
+      - CHECKOUT_RETRY_BASE_DELAY_MS
       - CART_ADDR
       - CURRENCY_ADDR
       - EMAIL_ADDR
